@@ -189,13 +189,14 @@ def github_models(api_key=None, model="openai/gpt-4o-mini", timeout=120):
     return _generate
 
 
-def nvidia(api_key=None, model="meta/llama-3.2-11b-vision-instruct", timeout=120):
+def nvidia(api_key=None, model="nvidia/nemotron-3.5-bolt-e4b", timeout=120):
     """Create an NVIDIA NIM provider function.
 
     Uses the OpenAI-compatible REST API. No extra SDK needed.
     Free tier + model catalog at https://build.nvidia.com
-    Defaults to the 8B model — it stays warm and responds in <1s. Larger
-    models (e.g. meta/llama-3.3-70b-instruct) can cold-start past the timeout.
+    Defaults to nemotron-3.5-bolt-e4b: it answers in about a second with real content even at
+    small max_tokens. The meta/* models reached end of life on the hosted API (410 Gone), and
+    larger reasoning models (e.g. nemotron-3.5-super) can return EMPTY content at small budgets.
     """
     import requests
     key = api_key or os.getenv("NVIDIA_API_KEY")
